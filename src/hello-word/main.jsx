@@ -1,0 +1,38 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import HelloWorld from './HelloWord'
+import Container from './Container'
+import TodoList from '../todolist/TodoList'
+import Table from '../table/Table'
+import AlertButton from '../button/AlertButton'
+import MyButton from '../button/MyButton'
+import Toolbar from '../button/Toolbar'
+import SearchForm from '../form/SearchForm'
+import SayHelloForm from '../form/SayHelloForm'
+import Counter from '../form/Counter'
+
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <Container>
+        <HelloWorld />
+        <TodoList/> 
+        <Table/>
+
+
+        <AlertButton text="Click Me" message="You Click Me"/>
+        <MyButton text="Smash me" onSmash={() => alert("You smash me")}/>
+
+        <Toolbar onClick={(e) => {
+          e.stopPropagation();
+          alert("You click toolbar");
+        }}/>
+
+        <SearchForm/>
+        <SayHelloForm/>
+        <Counter/>
+        <Counter/>
+        
+    </Container>
+  </StrictMode>,
+)
